@@ -1,0 +1,52 @@
+type http_request_result = 
+ record {
+   body: blob;
+   headers: vec http_header;
+   status: nat;
+ };
+type http_header = 
+ record {
+   name: text;
+   value: text;
+ };
+type TransformationOutput = 
+ record {
+   body: blob;
+   headers: vec http_header;
+   status: nat;
+ };
+type TransformationInput = 
+ record {
+   context: blob;
+   response: http_request_result;
+ };
+type FavoriteSummary = 
+ record {
+   latitude: float64;
+   locationName: text;
+   longitude: float64;
+   name: text;
+ };
+type FavoriteLocation = 
+ record {
+   coordinates: Coordinates;
+   locationName: text;
+   name: text;
+ };
+type Coordinates = 
+ record {
+   latitude: float64;
+   longitude: float64;
+ };
+service : {
+  addFavorite: (id: text, name: text, locationName: text, latitude: float64,
+   longitude: float64) -> ();
+  calculateDistance: (lat1: float64, lon1: float64, lat2: float64, lon2:
+   float64) -> (float64);
+  getAllFavorites: () -> (vec FavoriteSummary) query;
+  getFavorite: (id: text) -> (FavoriteLocation) query;
+  getLatestEarthquake: (latitude: float64, longitude: float64) -> (text);
+  healthCheck: () -> (text) query;
+  removeFavorite: (id: text) -> ();
+  transform: (input: TransformationInput) -> (TransformationOutput) query;
+}

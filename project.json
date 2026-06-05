@@ -1,0 +1,21 @@
+{
+  "overview": "A live weather, moon, tides, and earthquake dashboard for any location on Earth, with favorites for quick access.",
+  "features": [
+    "Search any location for live weather, moon phase, tidal data, and nearby earthquakes",
+    "Rainfall totals for last 24 hours and next 24 hours in the weather tile",
+    "Current local time and date shown at time of location selection",
+    "Accurate high/low tide times from StormGlass API displayed in the location's local timezone",
+    "Save favorite locations to a dashboard for quick access",
+    "Sunrise and sunset times for selected location"
+  ],
+  "category": "dashboard",
+  "tags": [
+    "weather",
+    "astronomy",
+    "tides",
+    "earthquakes",
+    "location",
+    "dashboard"
+  ],
+  "last_updated": "2026-06-05T02:09:11.434Z"
+}
